@@ -394,8 +394,13 @@ let activePage;
 let voices = [];
 let speech;
 let scale = 100;
+let selectedVoice;
+let phononJob;
+const phonon = createPhononReader({report:()=>{}});
 
 function stop() {
+  phononJob?.abort();
+  phononJob = null;
   reading++;
   pending = null;
   if (audioSource) {
@@ -503,11 +508,23 @@ async function playPiper(data, job) {
   source.connect(context.destination);
   source.onended = () => { source.disconnect(); if (job.id === reading) stop(); };
   source.start();
-  status.textContent = 'Leyendo con ' + piperName() + '.';
+
+}
+function googleVoice() {
+  return voices.find(item => /google/i.test(item.name));
 }
 function loadVoices() {
-  voices = (synth?.getVoices() || []).filter(item => /^es(?:[-_]|$)/i.test(item.lang))
-    .sort((a,b) => Number(/^es[-_]ES$/i.test(b.lang)) - Number(/^es[-_]ES$/i.test(a.lang)));
+  voices = (synth?.getVoices() || []).filter(item => /^es[-_]ES$/i.test(item.lang) && !/m[eé]xico/i.test(item.name));
+  const google = googleVoice();
+  const option = new Option(googleChromeLabel, 'google');
+  option.disabled = !google;
+  voice.replaceChildren(option, phononOptions(),
+    new Option('Piper Sharvard', 'piper'), new Option('Piper MLS', 'mls'),
+    new Option('Voz del dispositivo', 'device'),
+    ...voices.filter(item => item !== google).map(item => new Option(item.name, item.voiceURI)));
+  const chrome = /Chrome|CriOS/i.test(navigator.userAgent) && !/Edg|OPR|SamsungBrowser/i.test(navigator.userAgent);
+  voice.value = [...voice.options].some(item => item.value === selectedVoice && !item.disabled)
+    ? selectedVoice : chrome && google ? 'google' : 'phonon:Noa';
 }
 function deviceVoice() {
   const browser = navigator.userAgent;
@@ -537,7 +554,7 @@ function fallback(job, preferred = deviceVoice(), retry) {
     stop();
     status.textContent = 'No se ha podido iniciar la lectura.';
   };
-  status.textContent = 'Leyendo con ' + preferred.name + '.';
+
   byId('stop').disabled = false;
   synth.speak(utterance);
 }
@@ -575,14 +592,18 @@ byId('listen').onclick = () => {
   const text = readingText();
   if (!text) return;
   const job = {id:reading,text,speed:Number(byId('rate').value)};
-  const chrome = /Chrome|Chromium|CriOS/i.test(navigator.userAgent) && !/Edg|OPR/i.test(navigator.userAgent);
-  const google = chrome && voices.find(item => /google/i.test(item.name));
-  if (voice.value === 'auto' && google) {
-    fallback(job, google, () => listenWithPiper(job));
+  if (voice.value.startsWith('phonon:')) {
+    const task = new AbortController();
+    phononJob = task;
+    byId('stop').disabled = false;
+    void phonon.play(text, voice.value.slice(7), job.speed || 1, task.signal)
+      .then(() => { if (phononJob === task) stop(); })
+      .catch(() => { if (phononJob === task) { phononJob = null; fallback(job); } });
     return;
   }
-  if (voice.value === 'device') { fallback(job); return; }
-  listenWithPiper(job);
+  if (voice.value === 'piper' || voice.value === 'mls') { listenWithPiper(job); return; }
+  fallback(job, voice.value === 'google' ? googleVoice() : voices.find(item => item.voiceURI === voice.value) || deviceVoice());
+
 };
 function listenWithPiper(job, selected = voice.value === 'mls' || (voice.value === 'auto' && sharvardFailed) ? 'mls' : 'piper') {
   if (piperVoice !== selected || piperState !== 'ready') {
@@ -603,7 +624,7 @@ function listenWithPiper(job, selected = voice.value === 'mls' || (voice.value =
   } catch { pending = null; fallback(job); }
 }
 byId('stop').onclick = () => { stop(); status.textContent = ''; };
-voice.onchange = () => { if (!pending && (voice.value === 'piper' || voice.value === 'mls')) preparePiper(voice.value); };
+voice.onchange = () => { selectedVoice = voice.value; stop(); if (!pending && (voice.value === 'piper' || voice.value === 'mls')) preparePiper(voice.value); };
 function setScale(value) {
   scale = Math.min(160,Math.max(90,value));
   document.documentElement.style.fontSize = scale + '%';
@@ -908,6 +929,7 @@ byId('study-next').onclick = () => showSlide(slideIndex+1);
 slidePicker.onchange = () => showSlide(Number(slidePicker.value));
 showSlide(0);
 loadVoices();
+setTimeout(() => { if (voice.value.startsWith('phonon:')) void phonon.preload().catch(()=>{}); }, 500);
 route(false);
 </script>
 </body></html>
