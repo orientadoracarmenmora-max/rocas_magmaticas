@@ -141,9 +141,9 @@ header .voice-control #piper-progress:not([hidden]){display:block;width:100%;mar
 <dt>Fotos en alta resolución</dt><dd>Amplía las imágenes para observar el color y la textura de distintos ejemplares.</dd>
 </dl>
 
-<p><a href="#licencias-documento">Voces y licencias</a></p>
+
 <p class="study-info-author">Material didáctico elaborado por <strong>Carmen Martínez Mora</strong>.</p>
-</dialog>
+<section id="licencias-documento" aria-label="Licencias del material"><p>Material didáctico original de Carmen Martínez Mora · <a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es">CC BY-NC-ND 4.0</a>.</p><section class="phonon-credits" aria-label="Voces y licencias"><h3>Voces y licencias</h3><p><a href="https://huggingface.co/gradium/phonon-40m-es">Phonon 40M Español</a> de Gradium · versión Q8 · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">CC BY-NC 4.0</a> (uso no comercial).</p><p><a href="https://huggingface.co/gradium/phonon-voices">Catálogo de voces de Gradium</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></section></section></dialog>
 <main>
 <section class="page cover" id="inicio"><div><p class="brand">Nivel III</p><h1 tabindex="-1">Rocas magmáticas</h1><p>Biología y Geología · 1.º de Bachillerato</p><p><a class="action primary" href="#presentacion">Empezar a estudiar</a></p></div><div class="cover-rocks" aria-hidden="true">
   <span class="mountain-sun"></span>
@@ -945,11 +945,5 @@ loadVoices();
 setTimeout(() => { if (voice.value.startsWith('phonon:')) void phonon.preload().catch(()=>{}); }, 500);
 route(false);
 </script>
-<script>
-document.addEventListener('click', event => {
-  const link = event.target.closest('a[href="#licencias-documento"]');
-  if (link) link.closest('dialog[open]')?.close();
-});
-</script>
-<footer id="licencias-documento" aria-label="Licencias del material"><p>Material didáctico original de Carmen Martínez Mora · <a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es">CC BY-NC-ND 4.0</a>.</p><section class="phonon-credits" aria-label="Voces y licencias"><h3>Voces y licencias</h3><p><a href="https://huggingface.co/gradium/phonon-40m-es">Phonon 40M Español</a> de Gradium · versión Q8 · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">CC BY-NC 4.0</a> (uso no comercial).</p><p><a href="https://huggingface.co/gradium/phonon-voices">Catálogo de voces de Gradium</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></section></footer>
+
 </body></html>
