@@ -108,13 +108,23 @@ header .voice-control #piper-progress:not([hidden]){display:block;width:100%;mar
 @media print{#study-info{display:none}}
 .info-access-row{display:inline-flex;align-items:center;gap:.35rem;flex:none}.info-access-row>#study-info-open{width:2.15rem;padding:0;border-radius:50%;min-height:0;aspect-ratio:1;flex:none}
 </style>
+<style>
+#licencias-documento{position:static;display:block;max-width:72rem;margin:2rem auto 0;padding:1rem;line-height:1.5;text-align:start;font-size:.9rem}
+#licencias-documento h3{font-size:1rem;margin:.65rem 0 .35rem}
+#licencias-documento p{margin:.35rem 0}
+.info-access-row>#study-info-open.info-small,.info-access-row>.info-small,.info-access-row>details>summary.info-small,.reading-toolbar>.info-small{
+ box-sizing:border-box;width:1.6rem;min-width:1.6rem;height:1.6rem;min-height:1.6rem;padding:0;
+ display:inline-grid;place-items:center;flex:none;border-radius:50%;font-size:.95rem;line-height:1;text-decoration:none;margin:0
+}
+.info-access-row .info-small>span{width:100%;height:100%;font-size:.95rem}
+</style>
 <body>
 <header>
-<div class="reading-toolbar" role="group" aria-label="Lectura y accesibilidad">
+<div class="reading-toolbar" role="group" aria-label="Lectura y accesibilidad"><div class="info-access-row"><button id="study-info-open" type="button" aria-label="Información sobre los materiales" aria-haspopup="dialog" aria-controls="study-info" class="info-small">i</button>
+<details class="access-control" name="reading-options"><summary>Accesibilidad</summary><div><button id="smaller" aria-label="Reducir tamaño de letra">A−</button> <output id="scale">100 %</output> <button id="larger" aria-label="Aumentar tamaño de letra">A+</button><label>Tipo de letra <select id="font"><option value="">Original</option><option>Verdana</option><option>Arial</option></select></label><label>Contraste <select id="contrast"><option value="">Original</option><option value="dark">Blanco sobre negro</option><option value="light">Negro sobre blanco</option></select></label><button id="reset">Restablecer diseño</button></div></details></div>
 <button id="listen">▶ Escuchar</button><button id="stop" disabled>■ Detener</button>
 <details class="voice-control" name="reading-options"><summary>Elegir voz y velocidad</summary><div><label>Voz <select id="voice"><option value="auto">Automática</option><option value="piper">Piper · Segunda voz</option><option value="mls">Piper · MLS 10246</option><option value="device">Voz del dispositivo</option></select></label><label>Velocidad <select id="rate"><option value=".8">Más lento</option><option value="1" selected>Normal</option><option value="1.2">Más rápido</option></select></label><span id="status" role="status"></span><div class="piper-state"><progress id="piper-progress" max="100" aria-label="Descarga de Piper" hidden></progress> <span id="piper-download" aria-live="polite"></span></div></div></details>
-<div class="info-access-row"><button id="study-info-open" type="button" aria-label="Información sobre los materiales" aria-haspopup="dialog" aria-controls="study-info">i</button>
-<details class="access-control" name="reading-options"><summary>Accesibilidad</summary><div><button id="smaller" aria-label="Reducir tamaño de letra">A−</button> <output id="scale">100 %</output> <button id="larger" aria-label="Aumentar tamaño de letra">A+</button><label>Tipo de letra <select id="font"><option value="">Original</option><option>Verdana</option><option>Arial</option></select></label><label>Contraste <select id="contrast"><option value="">Original</option><option value="dark">Blanco sobre negro</option><option value="light">Negro sobre blanco</option></select></label><button id="reset">Restablecer diseño</button></div></details></div>
+
 </div>
 
 </header>
@@ -131,7 +141,7 @@ header .voice-control #piper-progress:not([hidden]){display:block;width:100%;mar
 <dt>Fotos en alta resolución</dt><dd>Amplía las imágenes para observar el color y la textura de distintos ejemplares.</dd>
 </dl>
 
-<section class="phonon-credits" aria-label="Voces y licencias"><h3>Voces y licencias</h3><p><a href="https://huggingface.co/gradium/phonon-40m-es">Phonon 40M Español</a> de Gradium · versión Q8 · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">CC BY-NC 4.0</a> (uso no comercial).</p><p><a href="https://huggingface.co/gradium/phonon-voices">Catálogo de voces de Gradium</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></section>
+<p><a href="#licencias-documento">Voces y licencias</a></p>
 <p class="study-info-author">Material didáctico elaborado por <strong>Carmen Martínez Mora</strong>.</p>
 </dialog>
 <main>
@@ -935,4 +945,11 @@ loadVoices();
 setTimeout(() => { if (voice.value.startsWith('phonon:')) void phonon.preload().catch(()=>{}); }, 500);
 route(false);
 </script>
+<script>
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href="#licencias-documento"]');
+  if (link) link.closest('dialog[open]')?.close();
+});
+</script>
+<footer id="licencias-documento" aria-label="Licencias del material"><p>Material didáctico original de Carmen Martínez Mora · <a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es">CC BY-NC-ND 4.0</a>.</p><section class="phonon-credits" aria-label="Voces y licencias"><h3>Voces y licencias</h3><p><a href="https://huggingface.co/gradium/phonon-40m-es">Phonon 40M Español</a> de Gradium · versión Q8 · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">CC BY-NC 4.0</a> (uso no comercial).</p><p><a href="https://huggingface.co/gradium/phonon-voices">Catálogo de voces de Gradium</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></section></footer>
 </body></html>
