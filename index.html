@@ -106,14 +106,15 @@ header .voice-control #piper-progress:not([hidden]){display:block;width:100%;mar
 .study-info-author{padding:.75rem;border:1px solid var(--line);border-radius:.5rem;background:var(--paper)}
 @media(max-width:22rem){.reading-toolbar>#study-info-open{width:1.45rem}}
 @media print{#study-info{display:none}}
+.info-access-row{display:inline-flex;align-items:center;gap:.35rem;flex:none}.info-access-row>#study-info-open{width:2.15rem;padding:0;border-radius:50%;min-height:0;aspect-ratio:1;flex:none}
 </style>
 <body>
 <header>
 <div class="reading-toolbar" role="group" aria-label="Lectura y accesibilidad">
-<button id="study-info-open" type="button" aria-label="Información sobre los materiales" aria-haspopup="dialog" aria-controls="study-info">i</button>
 <button id="listen">▶ Escuchar</button><button id="stop" disabled>■ Detener</button>
 <details class="voice-control" name="reading-options"><summary>Elegir voz y velocidad</summary><div><label>Voz <select id="voice"><option value="auto">Automática</option><option value="piper">Piper · Segunda voz</option><option value="mls">Piper · MLS 10246</option><option value="device">Voz del dispositivo</option></select></label><label>Velocidad <select id="rate"><option value=".8">Más lento</option><option value="1" selected>Normal</option><option value="1.2">Más rápido</option></select></label><span id="status" role="status"></span><div class="piper-state"><progress id="piper-progress" max="100" aria-label="Descarga de Piper" hidden></progress> <span id="piper-download" aria-live="polite"></span></div></div></details>
-<details class="access-control" name="reading-options"><summary>Accesibilidad</summary><div><button id="smaller" aria-label="Reducir tamaño de letra">A−</button> <output id="scale">100 %</output> <button id="larger" aria-label="Aumentar tamaño de letra">A+</button><label>Tipo de letra <select id="font"><option value="">Original</option><option>Verdana</option><option>Arial</option></select></label><label>Contraste <select id="contrast"><option value="">Original</option><option value="dark">Blanco sobre negro</option><option value="light">Negro sobre blanco</option></select></label><button id="reset">Restablecer diseño</button></div></details>
+<div class="info-access-row"><button id="study-info-open" type="button" aria-label="Información sobre los materiales" aria-haspopup="dialog" aria-controls="study-info">i</button>
+<details class="access-control" name="reading-options"><summary>Accesibilidad</summary><div><button id="smaller" aria-label="Reducir tamaño de letra">A−</button> <output id="scale">100 %</output> <button id="larger" aria-label="Aumentar tamaño de letra">A+</button><label>Tipo de letra <select id="font"><option value="">Original</option><option>Verdana</option><option>Arial</option></select></label><label>Contraste <select id="contrast"><option value="">Original</option><option value="dark">Blanco sobre negro</option><option value="light">Negro sobre blanco</option></select></label><button id="reset">Restablecer diseño</button></div></details></div>
 </div>
 
 </header>
@@ -129,6 +130,8 @@ header .voice-control #piper-progress:not([hidden]){display:block;width:100%;mar
 <dt>Juegos</dt><dd>Decide si una afirmación es verdadera o falsa, identifica la roca de la foto y relaciona cada pista con su roca.</dd>
 <dt>Fotos en alta resolución</dt><dd>Amplía las imágenes para observar el color y la textura de distintos ejemplares.</dd>
 </dl>
+
+<section class="phonon-credits" aria-label="Voces y licencias"><h3>Voces y licencias</h3><p><a href="https://huggingface.co/gradium/phonon-40m-es">Phonon 40M Español</a> de Gradium · versión Q8 · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">CC BY-NC 4.0</a> (uso no comercial).</p><p><a href="https://huggingface.co/gradium/phonon-voices">Catálogo de voces de Gradium</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p></section>
 <p class="study-info-author">Material didáctico elaborado por <strong>Carmen Martínez Mora</strong>.</p>
 </dialog>
 <main>
